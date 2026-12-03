@@ -1,0 +1,150 @@
+{
+ "fetchedAt": "2026-12-03",
+ "source": "snapshot",
+ "badges": [
+  {
+   "id": "96914156-28af-4151-83f4-4120f45b8619",
+   "name": "EPIC Online Teaching Certification",
+   "issuer": "Wake Technical Community College",
+   "issued": "2021-11-28",
+   "image": "https://images.credly.com/images/db09360f-f16d-4c5b-9148-3f70cf0a3582/EPIC-2.png",
+   "url": "https://www.credly.com/badges/96914156-28af-4151-83f4-4120f45b8619"
+  },
+  {
+   "id": "ff8e8a9c-2bc8-4aff-9cc9-dc15d6ea3a18",
+   "name": "Teaching with AI",
+   "issuer": "Wake Technical Community College",
+   "issued": "2025-12-17",
+   "image": "https://images.credly.com/images/f674b912-3374-4aea-8271-bcb39a85e176/blob",
+   "url": "https://www.credly.com/badges/ff8e8a9c-2bc8-4aff-9cc9-dc15d6ea3a18"
+  },
+  {
+   "id": "4766c86b-8473-43b4-b66f-9fd6050fff1a",
+   "name": "Fall 2026 Working Connections – Intermediate AI + Cyber: AI Powered Cybersecurity",
+   "issuer": "National IT Innovation Center",
+   "issued": "2026-11-19",
+   "image": "https://images.credly.com/images/172d2bee-a3f7-4dc5-bbe0-1efe06889bc9/blob",
+   "url": "https://www.credly.com/badges/4766c86b-8473-43b4-b66f-9fd6050fff1a"
+  },
+  {
+   "id": "c009a5ff-aba4-4fc7-9e55-5a14da6297cd",
+   "name": "Google UX Design Professional Certificate",
+   "issuer": "Coursera",
+   "issued": "2022-04-11",
+   "image": "https://images.credly.com/images/f4b9febb-69f6-46d8-8797-1e504ebfe0f8/GCC_badge_UX_1000x1000.png",
+   "url": "https://www.credly.com/badges/c009a5ff-aba4-4fc7-9e55-5a14da6297cd"
+  },
+  {
+   "id": "5568410b-1594-4fb5-a862-4bdb563f7625",
+   "name": "Google AI Essentials V1",
+   "issuer": "Coursera",
+   "issued": "2025-12-17",
+   "image": "https://images.credly.com/images/ea3eec65-ddad-4242-9c59-1defac0fa2d9/image.png",
+   "url": "https://www.credly.com/badges/5568410b-1594-4fb5-a862-4bdb563f7625"
+  },
+  {
+   "id": "be8fa761-8a64-4b08-8d57-420c63acdfa8",
+   "name": "Google Prompting Essentials",
+   "issuer": "Coursera",
+   "issued": "2025-12-17",
+   "image": "https://images.credly.com/images/e5d0c55b-6904-4764-973a-25bd210ccd1a/blob",
+   "url": "https://www.credly.com/badges/be8fa761-8a64-4b08-8d57-420c63acdfa8"
+  },
+  {
+   "id": "8f7439ed-ed29-41b3-ad54-088c152ff0f0",
+   "name": "IT Specialist - Artificial Intelligence",
+   "issuer": "Certiport, a Pearson VUE business",
+   "issued": "2024-03-07",
+   "image": "https://images.credly.com/images/e63cb7ac-9d3e-4da1-9bcb-23de37a0c6a3/ITS-Badges_Art-Intel.png",
+   "url": "https://www.credly.com/badges/8f7439ed-ed29-41b3-ad54-088c152ff0f0"
+  },
+  {
+   "id": "f979c71b-ec7f-40c8-872b-1952e9058150",
+   "name": "PMI Project Management Ready™",
+   "issuer": "Project Management Institute",
+   "issued": "2024-03-07",
+   "image": "https://images.credly.com/images/650208e5-851e-45d3-9ee9-cea899428427/blob",
+   "url": "https://www.credly.com/badges/f979c71b-ec7f-40c8-872b-1952e9058150"
+  },
+  {
+   "id": "260a8609-f897-4f90-adbc-7442a894c867",
+   "name": "Data Analytics Core Concepts Certificate",
+   "issuer": "Association of International Certified Professional Accountants",
+   "issued": "2025-06-22",
+   "image": "https://images.credly.com/images/d26f7542-7cc8-4294-a1c4-53e904f729ab/2103-64947_DACCC_badge.png",
+   "url": "https://www.credly.com/badges/260a8609-f897-4f90-adbc-7442a894c867"
+  },
+  {
+   "id": "afe22c40-20ad-4614-b1c3-a7ba9dcb6c17",
+   "name": "Adobe and Pearson: Creativity with AI",
+   "issuer": "Adobe",
+   "issued": "2025-12-28",
+   "image": "https://images.credly.com/images/ad7139ec-50c4-4ad0-8f1d-3c18cb1ef50e/blob",
+   "url": "https://www.credly.com/badges/afe22c40-20ad-4614-b1c3-a7ba9dcb6c17"
+  },
+  {
+   "id": "1c918df2-a3f6-4511-b638-25f4e24a24c0",
+   "name": "Adobe Certified Professional in Content Creation and Marketing Using Adobe Express",
+   "issuer": "Adobe",
+   "issued": "2025-04-17",
+   "image": "https://images.credly.com/images/46939579-e0ba-47ec-ba66-11e6a5103f70/image.png",
+   "url": "https://www.credly.com/badges/1c918df2-a3f6-4511-b638-25f4e24a24c0"
+  },
+  {
+   "id": "ea46851a-cd2c-42ac-84b2-b3ea83b3b1aa",
+   "name": "Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity) - Lifetime",
+   "issuer": "Cisco",
+   "issued": "2025-04-16",
+   "image": "https://images.credly.com/images/daf36702-99d0-4ebb-9788-ba7ac797cc8e/image.png",
+   "url": "https://www.credly.com/badges/ea46851a-cd2c-42ac-84b2-b3ea83b3b1aa"
+  },
+  {
+   "id": "b9646feb-ec5e-42fa-b57a-09b39550d367",
+   "name": "Cisco Certified Support Technician IT Support (CCST IT Support) - Lifetime",
+   "issuer": "Cisco",
+   "issued": "2025-04-16",
+   "image": "https://images.credly.com/images/02475f2d-e6b7-4a42-bf4e-b19a64ed81bf/image.png",
+   "url": "https://www.credly.com/badges/b9646feb-ec5e-42fa-b57a-09b39550d367"
+  },
+  {
+   "id": "29ea5ad2-8972-4889-bdb9-f24adb052d0a",
+   "name": "Critical Career Skills - Generative AI Foundations",
+   "issuer": "Certiport, a Pearson VUE business",
+   "issued": "2025-04-16",
+   "image": "https://images.credly.com/images/c105da62-e843-4821-ba85-21a50efa099d/blob",
+   "url": "https://www.credly.com/badges/29ea5ad2-8972-4889-bdb9-f24adb052d0a"
+  },
+  {
+   "id": "47304e89-fb64-48e7-a8b4-1592cd4e85f3",
+   "name": "Critical Career Skills - Professional Communication",
+   "issuer": "Certiport, a Pearson VUE business",
+   "issued": "2024-03-07",
+   "image": "https://images.credly.com/images/a52a51e8-1943-4ec0-a05c-e3cc7a7be676/blob",
+   "url": "https://www.credly.com/badges/47304e89-fb64-48e7-a8b4-1592cd4e85f3"
+  },
+  {
+   "id": "1e43071d-6ccc-40f1-9bf4-b30ca45825f3",
+   "name": "AI Powered IT Specialist",
+   "issuer": "Certiport, a Pearson VUE business",
+   "issued": "2026-09-28",
+   "image": "https://images.credly.com/images/39d63f97-1618-45f8-b3d7-528942d06280/blob",
+   "url": "https://www.credly.com/badges/1e43071d-6ccc-40f1-9bf4-b30ca45825f3"
+  },
+  {
+   "id": "10a723bd-9d0c-4158-ab06-7eb9cbade345",
+   "name": "Google AI for Brainstorming and Planning",
+   "issuer": "Coursera",
+   "issued": "2026-02-19",
+   "image": "https://images.credly.com/images/fb6dc8be-1471-4aab-b2ab-da1f76080ecf/blob",
+   "url": "https://www.credly.com/badges/10a723bd-9d0c-4158-ab06-7eb9cbade345"
+  },
+  {
+   "id": "e8811a5a-627c-4cf0-9c96-c8511b72eaca",
+   "name": "Google AI Fundamentals",
+   "issuer": "Coursera",
+   "issued": "2026-02-19",
+   "image": "https://images.credly.com/images/36ecc7ff-8ccf-4bd8-83a7-6f35797e0b64/blob",
+   "url": "https://www.credly.com/badges/e8811a5a-627c-4cf0-9c96-c8511b72eaca"
+  }
+ ]
+}

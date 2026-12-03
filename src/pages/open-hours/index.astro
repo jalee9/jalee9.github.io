@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { requestLink } from '../../lib/format';
+
+const options = [
+  { id: 'speaking', title: 'Invite me to speak', text: 'Keynotes, faculty workshops, and student sessions on AI in teaching, online learning, and human-centered technology.', subject: 'Speaking invitation', body: 'Hi Jennifer,\n\nEvent:\nDate and format (in person / virtual):\nAudience and size:\nTopic ideas:\n' },
+  { id: 'collaborate', title: 'Collaborate', text: 'Course design, AI policy and practice, research, or a project where teaching and technology meet.', subject: 'Collaboration idea', body: 'Hi Jennifer,\n\nWhat I’m working on:\nHow we might work together:\n' },
+  { id: 'papers', title: 'Request a paper or slides', text: 'Full research papers and slide decks are shared on request. Tell me which one and a little about how you’ll use it.', subject: 'Paper or slide request', body: 'Hi Jennifer,\n\nWhich paper or talk:\nName and role / organization:\nHow I’d use it:\n' },
+  { id: 'cv', title: 'Request my CV', text: 'For hiring committees, conference organizers, and collaborators.', subject: 'CV request', body: 'Hi Jennifer,\n\nName and role / organization:\nPurpose:\n' },
+];
+---
+<Base title="Open Hours" description="Contact Jennifer Lee: speaking invitations, collaboration, and requests for papers, slides, or CV.">
+  <div class="wrap">
+    <header class="page-head" style="max-width:760px">
+      <p class="eyebrow">Open Hours</p>
+      <h1>My door is <span class="accent">open.</span></h1>
+      <p class="lead">Like office hours, but for anyone. Choose what you’re reaching out about and an email opens with the details I’ll need. I usually reply within a few days.</p>
+    </header>
+    <div class="grid" style="--min:260px;padding-bottom:40px">
+      {options.map((o) => (
+        <section class="card" id={o.id}>
+          <h2 style="font-size:26px">{o.title}</h2>
+          <p class="muted">{o.text}</p>
+          <p style="margin-top:auto"><a class="btn btn-primary" href={requestLink(o.subject, o.body)}>Email me</a></p>
+        </section>
+      ))}
+    </div>
+    <div class="panel" style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;margin-bottom:72px">
+      <p style="font:400 22px/1.3 var(--serif);flex:1 1 300px">Prefer to connect another way?</p>
+      <ul class="row" style="list-style:none;margin:0;padding:0">
+        <li><a class="btn btn-secondary" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a class="btn btn-secondary" href={site.linkedin}>LinkedIn ↗</a></li>
+        <li><a class="btn btn-secondary" href={site.github}>GitHub ↗</a></li>
+      </ul>
+    </div>
+  </div>
+</Base>

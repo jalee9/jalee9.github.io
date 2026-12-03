@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import about from '../../data/about.json';
+import credly from '../../data/credly.json';
+import site from '../../data/site.json';
+import { BADGE_GROUPS, badgeGroup, badgeName, badgeIssuer } from '../../lib/format';
+
+const badges = [...credly.badges]
+  .sort((a, b) => (b.issued ?? '').localeCompare(a.issued ?? ''))
+  .map((b) => ({ ...b, display: badgeName(b.name), by: badgeIssuer(b.name, b.issuer), year: (b.issued ?? '').slice(0, 4), group: badgeGroup(b.name) }));
+const groups = BADGE_GROUPS.map((g) => ({ ...g, items: badges.filter((b) => b.group === g.id) })).filter((g) => g.items.length);
+---
+<Base title="About" description="Jennifer Lee: community college educator, Ed.D. candidate, and technology and learning leader. Experience, education, and verified credentials.">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:56px">
+      <div class="hero-photo" style="flex:0 1 300px">
+        <img class="arch" src="/images/jennifer-headshot.jpg" alt="Jennifer Lee" width="300" height="360" style="width:300px" />
+      </div>
+      <div class="hero-text" style="gap:20px">
+        <p class="eyebrow">About</p>
+        <h1>Connecting people, technology, <span class="accent">and purpose.</span></h1>
+        <p class="lead">{about.bio}</p>
+        <div class="pill-list">{about.chips.map((c) => <span class="pill" style="font-size:14px;padding:8px 14px">{c}</span>)}</div>
+        <p><a class="link-arrow" href="/field-notes/the-door-that-changed-everything/">Read my story: The Door That Changed Everything →</a></p>
+      </div>
+    </section>
+
+    <section class="grid" style="--min:220px" aria-label="At a glance">
+      {about.stats.map((s) => <div class="card" style="gap:8px"><span class="stat">{s.n}</span><span class="muted" style="font-size:15px;line-height:1.5">{s.label}</span></div>)}
+      <div class="card" style="background:var(--blue);border-color:var(--blue);color:var(--on-blue);gap:10px">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D4A548" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg>
+        <span style="font:400 22px/1.2 var(--serif)">{about.award.title}</span>
+        <span style="color:var(--on-blue-muted);font-size:14px">{about.award.detail}</span>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-wrap:wrap;gap:32px;padding-top:56px;align-items:flex-start">
+      <div class="panel" style="flex:999 1 540px;min-width:0">
+        <h2 style="margin-bottom:24px">Experience</h2>
+        <ol class="timeline">
+          {about.jobs.map((j) => (
+            <li class={j.current ? 'current' : ''}>
+              <span class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></span>
+              <span class="body">
+                <span class="yrs">{j.years}</span>
+                <span class="role">{j.role}</span>
+                <span class="org">{j.org}</span>
+                <span class="muted" style="font-size:15px;line-height:1.55">{j.note}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="panel stack" style="flex:1 1 320px;min-width:0;gap:18px">
+        <h2>Education</h2>
+        <p class="small muted">From community college student to doctoral candidate.</p>
+        {about.education.map((e) => (
+          <div class="edu"><span class={`ab ${e.style ?? ''}`}>{e.short}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;line-height:1.35">{e.degree}</span><span class="small muted">{e.school}</span></span></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="stack" style="padding-top:56px;gap:20px" aria-labelledby="cred-h">
+      <div class="section-head" style="margin:0">
+        <div class="stack" style="gap:8px">
+          <h2 id="cred-h">Verified credentials</h2>
+          <p class="muted small">{badges.length} badges, updated automatically from Credly. Select any badge to verify it.</p>
+        </div>
+        <a class="link-arrow" href={site.credly}>View all on Credly ↗</a>
+      </div>
+      {groups.map((g) => (
+        <div class="stack" style="gap:12px">
+          <p class="eyebrow">{g.label} · {g.items.length}</p>
+          <div class="grid" style="--min:260px;gap:12px">
+            {g.items.map((b) => (
+              <a class="badge" href={b.url}>
+                {b.image && <img src={b.image} alt="" width="56" height="56" loading="lazy" />}
+                <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="bn">{b.display}</span><span class="bi">{b.by} · {b.year}</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="small muted">Also certified: {about.otherCerts.join(' · ')}</p>
+    </section>
+
+    <section class="stack" style="padding-top:56px;gap:16px">
+      <h2>Toolkit</h2>
+      <div class="grid" style="--min:260px">
+        {about.toolkit.map((t) => <div class="card"><span class="eyebrow">{t.label}</span><span style="line-height:1.7">{t.items}</span></div>)}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel-blue" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+        <div class="stack" style="flex:999 1 420px;gap:10px">
+          <h2>Need the full CV?</h2>
+          <p>I’m happy to share it for speaking, collaboration, or hiring conversations. Just ask through Open Hours.</p>
+        </div>
+        <a class="btn btn-inverse" href="/open-hours/#cv">Request my CV</a>
+      </div>
+    </section>
+  </div>
+</Base>

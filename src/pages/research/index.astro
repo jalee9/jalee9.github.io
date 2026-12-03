@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchPiece from '../../components/ResearchPiece.astro';
+import { getCollection } from 'astro:content';
+import meta from '../../data/research-meta.json';
+
+const all = (await getCollection('research')).sort((a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf());
+// Featured piece first so it is the one shown when the page opens
+const first = all.find((p) => p.data.featured) ?? all[0];
+---
+<Base title="Research" description="Jennifer Lee's doctoral research on online learning, responsible AI, and leadership in community colleges, in plain language.">
+  <div class="wrap">
+    <header class="page-head" style="flex-direction:row;flex-wrap:wrap;gap:40px;align-items:flex-start">
+      <div class="stack" style="flex:1 1 340px">
+        <p class="eyebrow">Research · 2023–2026</p>
+        <h1>Doctoral research, <span class="accent">made usable.</span></h1>
+        <p class="muted">{all.length} pieces · {meta.threads.length} research threads · Ed.D., Educational Leadership</p>
+      </div>
+      <div class="stack" style="flex:999 1 480px;min-width:0;border-left:3px solid var(--gold);padding-left:28px">
+        <p style="font:400 25px/1.35 var(--serif)">{meta.synthesis.question}</p>
+        <p class="muted" style="font-size:17px">{meta.synthesis.body}</p>
+      </div>
+    </header>
+
+    <div class="thread-cards" role="group" aria-label="Filter by research thread" id="threads">
+      {meta.threads.map((t, i) => (
+        <button class="thread-card" type="button" aria-pressed="false" data-thread={t.id}>
+          <span class="k">Thread {i + 1} · {all.filter((p) => p.data.thread === t.id).length} pieces</span>
+          <span class="n">{t.name}</span>
+          <span class="b">{t.blurb}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="explorer">
+      <div class="explorer-list" id="piece-list">
+        <p class="small muted" aria-live="polite" id="showing">Showing all {all.length}</p>
+        {all.map((p) => (
+          <a href={`/research/${p.id}/`} data-id={p.id} data-thread={p.data.thread} aria-current={p.id === first.id ? 'true' : undefined}>
+            <span class="m">{p.data.kind}{p.data.date ? ` · ${p.data.date}` : ''}</span>
+            <span class="t">{p.data.title}</span>
+          </a>
+        ))}
+      </div>
+      <div class="explorer-detail" id="detail">
+        {all.map((p) => <ResearchPiece piece={p} all={all} hidden={p.id !== first.id} />)}
+      </div>
+    </div>
+  </div>
+  <div style="height:72px"></div>
+</Base>
+
+<script>
+  // Turn the list into a two-pane explorer. Without JavaScript the links open each piece's own page.
+  const list = document.getElementById('piece-list')!;
+  const links = [...list.querySelectorAll<HTMLAnchorElement>('a[data-id]')];
+  const pieces = [...document.querySelectorAll<HTMLElement>('#detail [data-piece]')];
+  const threads = [...document.querySelectorAll<HTMLButtonElement>('#threads [data-thread]')];
+  const showing = document.getElementById('showing')!;
+  let active: string | null = null;
+
+  function select(id: string, focus = false) {
+    links.forEach((a) => (a.dataset.id === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    pieces.forEach((p) => (p.hidden = p.dataset.piece !== id));
+    if (focus) {
+      const h = document.querySelector<HTMLElement>(`#piece-${id} h2`);
+      h?.setAttribute('tabindex', '-1');
+      h?.focus({ preventScroll: window.innerWidth > 900 });
+    }
+  }
+  links.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); select(a.dataset.id!, true); }));
+  document.querySelectorAll<HTMLAnchorElement>('#detail [data-goto]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = a.dataset.goto!;
+      const link = links.find((l) => l.dataset.id === id);
+      if (link?.hidden) setThread(null);
+      select(id, true);
+    })
+  );
+  function setThread(t: string | null) {
+    active = t;
+    threads.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.thread === t)));
+    let n = 0;
+    links.forEach((a) => { a.hidden = !!t && a.dataset.thread !== t; if (!a.hidden) n++; });
+    showing.textContent = t ? `Showing ${n} · ${threads.find((b) => b.dataset.thread === t)!.querySelector('.n')!.textContent}` : `Showing all ${links.length}`;
+    const current = links.find((a) => a.getAttribute('aria-current') === 'true');
+    if (!current || current.hidden) select(links.find((a) => !a.hidden)!.dataset.id!);
+  }
+  threads.forEach((b) => b.addEventListener('click', () => setThread(active === b.dataset.thread ? null : b.dataset.thread!)));
+</script>

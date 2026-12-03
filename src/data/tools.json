@@ -1,0 +1,6 @@
+[
+  { "kind": "AI tool", "name": "Eagle Flight Plan", "text": "An AI planning assistant that helps online students see whether a schedule truly fits their lives.", "cta": "Read the strategy →", "href": "/research/eagle-flight-plan/", "style": "blue" },
+  { "kind": "Open repository", "name": "Teaching with AI", "text": "Prompts, workflows, and assignments for intentional, human-centered AI use.", "cta": "View on GitHub ↗", "href": "https://github.com/jalee9/Teaching-with-AI" },
+  { "kind": "Framework", "name": "AI-PRRDE", "text": "Prompt, Review, Refine, Decide, Execute: one-page guides for students and for faculty and staff.", "cta": "Download free →", "href": "/speaking/#humans-in-loop", "style": "gold" },
+  { "kind": "Open study guide", "name": "CTS 115 Study Guide", "text": "Sixteen visual module guides with a glossary, flashcards, and self-checks.", "cta": "Open the guide ↗", "href": "https://jalee9.github.io/cts115/" }
+]

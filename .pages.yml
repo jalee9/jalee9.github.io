@@ -1,0 +1,113 @@
+# Pages CMS (https://pagescms.org): a simple editor for this site.
+# Sign in with GitHub at app.pagescms.org, pick this repository, and edit.
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+content:
+  - name: field-notes
+    label: Field Notes
+    type: collection
+    path: src/content/field-notes
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, source]
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: datePrecision, label: Date shows, type: select, options: { values: [day, month] }, default: day }
+      - { name: source, label: First published, type: select, options: { values: [Site, LinkedIn] }, default: Site }
+      - { name: originalUrl, label: LinkedIn link (if first on LinkedIn), type: string }
+      - { name: tags, label: Topics, type: string, list: true }
+      - { name: draft, label: Draft (hide from site), type: boolean, default: false }
+      - { name: body, label: Post, type: rich-text }
+
+  - name: talks
+    label: Speaking
+    type: collection
+    path: src/content/talks
+    view:
+      fields: [title, date, event]
+      sort: [sortDate]
+      default: { sort: sortDate, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: event, label: Event, type: string, required: true }
+      - { name: date, label: Date as shown (e.g. "Mar 2025"), type: string, required: true }
+      - { name: sortDate, label: Date (for ordering; future dates show as "Coming up"), type: date, required: true }
+      - { name: type, label: Type (e.g. Conference, Workshop, Student session), type: string, required: true }
+      - { name: category, label: Filter group, type: select, options: { values: [conference, workshop, students] }, required: true }
+      - { name: audience, label: Audience, type: string }
+      - { name: summary, label: Summary (two sentences), type: text, required: true }
+      - { name: points, label: Key points (up to 3), type: string, list: true }
+      - name: downloads
+        label: Free downloads
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: file, label: File, type: file }
+
+  - name: research
+    label: Research
+    type: collection
+    path: src/content/research
+    view:
+      fields: [title, kind, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: thread, label: Thread, type: select, options: { values: [design, ai, lead] }, required: true }
+      - { name: kind, label: Kind (Paper, Presentation…), type: string, required: true }
+      - { name: course, label: Course, type: string, required: true }
+      - { name: date, label: Date as shown, type: string }
+      - { name: sortDate, label: Date (for ordering), type: date, required: true }
+      - { name: featured, label: Show first, type: boolean, default: false }
+      - { name: summary, label: Plain-language summary, type: text, required: true }
+      - { name: takeaways, label: Key takeaways, type: string, list: true }
+      - { name: practice, label: For practice, type: text, required: true }
+      - { name: frameworks, label: Frameworks, type: string, list: true }
+      - { name: related, label: Connected work (file names without .md), type: string, list: true }
+
+  - name: courses
+    label: Courses
+    type: collection
+    path: src/content/courses
+    view:
+      fields: [code, title]
+    fields:
+      - { name: code, label: Course code, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: order, label: Order on Teaching page, type: number, default: 1 }
+      - { name: summary, label: Card summary, type: text, required: true }
+      - { name: tags, label: Card tags, type: string, list: true }
+      - { name: cardImage, label: Card image, type: image, required: true }
+      - { name: cardImageAlt, label: Card image description, type: string, required: true }
+      - { name: credits, label: Credits, type: string }
+      - { name: format, label: Format, type: string }
+      - { name: role, label: My role, type: string }
+      - { name: launch, label: Launch, type: string }
+      - { name: college, label: College, type: string }
+      - { name: challenge, label: Design challenge (paragraphs), type: text, list: true }
+      - { name: outcomes, label: Course outcomes, type: string, list: true }
+      - name: workflow
+        label: Workflow steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Step, type: string }
+          - { name: text, label: Description, type: string }
+      - name: modules
+        label: Modules
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Module title, type: string }
+          - { name: tags, label: Tags (e.g. AI ethics, Midterm, Final), type: string, list: true }
+      - { name: modulesNote, label: Note under the module map, type: string }
+      - { name: nextTitle, label: What's next heading, type: string }
+      - { name: next, label: What's next items, type: string, list: true }
+      - { name: reflection, label: Reflection (after the course runs), type: text }
+      - { name: body, label: Extra sections (optional), type: rich-text }
+

@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import meta from '../data/research-meta.json';
+import { postDate } from '../lib/format';
+
+const notes = (await getCollection('field-notes', (n) => !n.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+const research = await getCollection('research');
+const featured = ['eagle-flight-plan', 'bias-access', 'discussion-boards', 'blackboard-ultra']
+  .map((id) => research.find((r) => r.id === id)!)
+  .filter(Boolean);
+const threadName = Object.fromEntries(meta.threads.map((t) => [t.id, t.short]));
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const course = courses[0];
+---
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Educator · Researcher · Writer</p>
+        <h1 class="display">Learning that works for <span class="accent">real people.</span></h1>
+        <p class="lead">I’m Jennifer Lee, a community college educator and doctoral researcher. I study and write about online learning, AI in education, and the everyday leadership that helps students succeed.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="/research/">Explore my research</a>
+          <a class="btn btn-secondary" href="/field-notes/">Read Field Notes</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img class="arch" src="/images/jennifer-headshot.jpg" alt="Jennifer Lee" width="370" height="450" />
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="research-h" style="display:flex;flex-wrap:wrap;gap:40px">
+      <div class="stack" style="flex:1 1 280px">
+        <p class="eyebrow">Research</p>
+        <h2 id="research-h">Doctoral research, made usable.</h2>
+        <p class="muted">{meta.synthesis.question}</p>
+        <p><a class="link-arrow" href="/research/">Explore all {research.length} pieces →</a></p>
+      </div>
+      <div class="stack" style="flex:999 1 520px;min-width:0;gap:14px">
+        {featured.map((p) => (
+          <a class="card" href={`/research/${p.id}/`} style="padding:22px 26px">
+            <span class="tag" style="align-self:flex-start">{threadName[p.data.thread]}</span>
+            <h3>{p.data.title}</h3>
+            <p class="muted small">{p.data.takeaways[0]}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="notes-h">
+      <div class="section-head">
+        <div class="stack" style="gap:10px">
+          <p class="eyebrow">Writing</p>
+          <h2 id="notes-h" style="font-style:italic;font-size:clamp(36px,5vw,56px)">Field Notes</h2>
+        </div>
+        <p class="muted" style="max-width:420px">Essays from the classroom and beyond, including articles first shared on LinkedIn.</p>
+      </div>
+      <div class="grid" style="--min:250px">
+        {notes.map((n) => (
+          <a class="card" href={`/field-notes/${n.id}/`} style="min-height:190px">
+            <span class="small muted">{postDate(n.data.date, n.data.datePrecision)}{n.data.tags[0] ? ` · ${n.data.tags[0]}` : ''}</span>
+            <h3 style="font-size:23px">{n.data.title}</h3>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:20px"><a class="link-arrow" href="/field-notes/">All Field Notes →</a></p>
+    </section>
+
+    {course && (
+      <section aria-labelledby="teach-h" class="grid" style="--min:300px">
+        <a class="card" href={`/teaching/${course.id}/`} style="background:var(--blue-tint);border-color:var(--blue-tint)">
+          <p class="eyebrow">Teaching · Course redesign</p>
+          <h3 id="teach-h" style="font-size:28px">{course.data.code}: {course.data.title}</h3>
+          <p class="muted">{course.data.summary}</p>
+          <span class="link-arrow">See the case study →</span>
+        </a>
+        <a class="card" href="/research/eagle-flight-plan/">
+          <p class="eyebrow">AI tool</p>
+          <h3 style="font-size:28px">Eagle Flight Plan</h3>
+          <p class="muted">An AI planning assistant that helps online students see whether a schedule truly fits their lives.</p>
+          <span class="link-arrow">Read the strategy →</span>
+        </a>
+        <a class="card" href="https://github.com/jalee9/Teaching-with-AI">
+          <p class="eyebrow">Open repository</p>
+          <h3 style="font-size:28px">Teaching with AI</h3>
+          <p class="muted">Prompts, workflows, and assignments for intentional, human-centered AI use.</p>
+          <span class="link-arrow">View on GitHub ↗</span>
+        </a>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="panel-blue" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+        <div class="stack" style="flex:999 1 420px;gap:12px">
+          <p class="eyebrow" style="color:var(--on-blue-muted)">Speaking · Collaboration · Conversation</p>
+          <h2 style="font-size:clamp(36px,5vw,54px)">Open Hours</h2>
+          <p style="max-width:560px">My door is open. Invite me to speak on online learning and AI, or reach out to collaborate on teaching and research.</p>
+        </div>
+        <div class="row">
+          <a class="btn btn-inverse" href="/open-hours/">Get in touch</a>
+          <a class="btn btn-outline-light" href="/speaking/">See past talks</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

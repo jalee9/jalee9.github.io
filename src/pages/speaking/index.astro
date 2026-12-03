@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import FilterScript from '../../components/FilterScript.astro';
+import { getCollection } from 'astro:content';
+import { groupByYear, requestLink } from '../../lib/format';
+
+const now = new Date();
+const talks = (await getCollection('talks')).sort((a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf());
+// A talk is "coming up" until its date passes; the weekly rebuild moves it into the list.
+const upcoming = talks.filter((t) => t.data.sortDate > now).reverse();
+const past = talks.filter((t) => t.data.sortDate <= now);
+const groups = groupByYear(past, (t) => t.data.sortDate.getUTCFullYear());
+const years = past.map((t) => t.data.sortDate.getUTCFullYear());
+const cats = [
+  { id: 'conference', label: 'Conferences & keynotes' },
+  { id: 'workshop', label: 'Workshops & faculty learning' },
+  { id: 'students', label: 'For students' },
+];
+const stats = [
+  { n: past.length, label: 'talks & sessions' },
+  { n: past.filter((t) => t.data.category === 'conference').length, label: 'conference & keynote' },
+  { n: years.length ? Math.max(...years) - Math.min(...years) + 1 : 0, label: 'years speaking' },
+];
+---
+<Base title="Speaking" description="Talks, workshops, and conversations by Jennifer Lee on AI in teaching, online connection, and the human side of technology.">
+  <div class="wrap">
+    <header class="page-head" style="flex-direction:row;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+      <div class="stack" style="max-width:640px">
+        <p class="eyebrow">Speaking</p>
+        <h1>Talks, workshops, <span class="accent">and conversations.</span></h1>
+        <p class="lead">On AI in teaching, online connection, and the human side of technology, for conference audiences, colleagues, and students. Slides are shared on request.</p>
+      </div>
+      <div class="row">
+        {stats.map((s) => (
+          <div class="card" style="padding:18px 22px;gap:4px;min-width:110px"><span class="stat" style="font-size:38px">{s.n}</span><span class="small muted">{s.label}</span></div>
+        ))}
+      </div>
+    </header>
+
+    {upcoming.map((t) => (
+      <div class="panel-blue" style="padding:30px 36px;margin-bottom:32px;display:flex;flex-direction:column;gap:8px">
+        <span class="tag" style="align-self:flex-start;background:var(--gold);letter-spacing:.08em;text-transform:uppercase">Coming up · {t.data.date}</span>
+        <h2 style="font-size:28px">{t.data.title}</h2>
+        <p>{t.data.event}</p>
+      </div>
+    ))}
+
+    <div class="chips" role="group" aria-label="Filter talks" data-filter-group="#talks" style="padding-bottom:24px;border-bottom:1px solid var(--line)">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      {cats.map((c) => <button class="chip" type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
+    </div>
+
+    <div id="talks">
+      {groups.map((g) => (
+        <section class="year-group" data-year-group aria-label={String(g.year)}>
+          <h2 class="year">{g.year}</h2>
+          <div class="items grid" style="--min:320px;display:grid">
+            {g.items.map((t) => (
+              <article class="card" id={t.id} data-tags={t.data.category}>
+                <div class="meta"><span class="tag">{t.data.type}</span><span class="date">{t.data.date}</span></div>
+                <h3>{t.data.title}</h3>
+                <p class="event">{t.data.event}</p>
+                <p class="muted" style="font-size:15px;line-height:1.6">{t.data.summary}</p>
+                {t.data.points.length > 0 && <ul class="points">{t.data.points.map((p) => <li>{p}</li>)}</ul>}
+                <div class="card-foot">
+                  {t.data.downloads.map((d) => <a href={d.file} download>↓ Free download: {d.label}</a>)}
+                  <a class="muted" href={requestLink(`Slide request: ${t.data.title}`, `Hi Jennifer,\n\nI'd like the slides from "${t.data.title}".\n\nName:\nRole / organization:\nHow I'd use them:\n`)}>Request the slides →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="section">
+      <div class="panel" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+        <div class="stack" style="flex:999 1 420px;gap:8px">
+          <h2>Invite me to speak</h2>
+          <p class="muted">Keynotes, faculty workshops, and student sessions on AI, online learning, and human-centered teaching.</p>
+        </div>
+        <a class="btn btn-primary" href="/open-hours/">Open Hours</a>
+      </div>
+    </section>
+  </div>
+  <FilterScript />
+</Base>

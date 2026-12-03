@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import tools from '../../data/tools.json';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const toolStyle = (s?: string) => s === 'blue' ? 'background:var(--blue);border-color:var(--blue);color:var(--on-blue)' : s === 'gold' ? 'background:var(--gold-tint);border-color:var(--gold-tint)' : '';
+---
+<Base title="Teaching" description="Course redesigns, tools, and open resources by Jennifer Lee.">
+  <div class="wrap">
+    <header class="page-head" style="max-width:760px">
+      <p class="eyebrow">Teaching</p>
+      <h1>Courses and tools, <span class="accent">designed for real students.</span></h1>
+      <p class="lead">How I design learning in practice: course redesigns with the workflow and artifacts behind them, plus the tools and open resources I build for students and colleagues.</p>
+    </header>
+
+    <section class="stack" style="gap:18px;padding-bottom:56px" aria-labelledby="courses-h">
+      <h2 id="courses-h">Courses I’ve designed</h2>
+      {courses.map((c) => (
+        <a class="card" href={`/teaching/${c.id}/`} style="padding:0;overflow:hidden;flex-direction:row;flex-wrap:wrap;gap:0;border-radius:var(--radius-xl)">
+          <img src={c.data.cardImage} alt={c.data.cardImageAlt} style="flex:1 1 420px;min-height:280px;object-fit:cover;object-position:top" width="640" height="410" loading="lazy" />
+          <span style="flex:1 1 420px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px;justify-content:center">
+            <span class="pill-list">{c.data.tags.map((t, i) => <span class={i === 1 ? 'tag tag-gold' : 'tag'}>{t}</span>)}</span>
+            <span style="font:400 clamp(26px,3vw,34px)/1.12 var(--serif)">{c.data.title}</span>
+            <span class="muted">{c.data.summary}</span>
+            <span class="link-arrow">See the case study →</span>
+          </span>
+        </a>
+      ))}
+      <p class="small muted">More course case studies will be added as each redesign is completed.</p>
+    </section>
+
+    <section class="stack" style="gap:18px;padding-bottom:72px" aria-labelledby="tools-h">
+      <h2 id="tools-h">Tools &amp; open resources</h2>
+      <div class="grid" style="--min:250px">
+        {tools.map((t) => (
+          <a class="card" href={t.href} style={toolStyle(t.style)}>
+            <span class="eyebrow" style={t.style === 'blue' ? 'color:var(--on-blue-muted)' : ''}>{t.kind}</span>
+            <span style="font:400 24px/1.2 var(--serif)">{t.name}</span>
+            <span style="font-size:15px;line-height:1.55;opacity:.9">{t.text}</span>
+            <span style="margin-top:auto;font-weight:600;font-size:14px">{t.cta}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
