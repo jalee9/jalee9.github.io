@@ -1,0 +1,29 @@
+{
+  "bio": "For more than 20 years I’ve worked where technology meets learning, in business, consulting, and higher education. Today I teach computer science and IT at Wake Technical Community College, build AI-supported tools for students, and am completing an Ed.D. in Educational Leadership with a concentration in Instructional Technology.",
+  "chips": ["Instructor · Wake Tech", "Ed.D. candidate · University of the Cumberlands", "North Carolina"],
+  "stats": [
+    { "n": "20+", "label": "years leading technology and learning initiatives" },
+    { "n": "4,000+", "label": "faculty, staff, students, and professionals guided through new technology" },
+    { "n": "1,800+", "label": "students and 30+ faculty supported as department head" }
+  ],
+  "award": { "title": "2025 Blackboard Catalyst Award", "detail": "for Ethical AI Integration" },
+  "jobs": [
+    { "years": "2021 – present", "role": "Instructor, Computer Science & IT", "org": "Wake Technical Community College", "note": "Lead curriculum innovation and AI-powered learning tools; Department Head, fall 2025. Present nationally on AI and workforce development.", "current": true },
+    { "years": "2019 – 2022", "role": "Assistant Director of Technology", "org": "UNC Wilmington", "note": "Directed technology operations for 4,000+ students, faculty, and staff, including strategic planning, cloud projects, budgets, and teams.", "current": true },
+    { "years": "2015 – 2018", "role": "Technology Trainer (contract)", "org": "NC Community College System", "note": "Taught statewide workshops for entrepreneurs through NC Small Business Centers." },
+    { "years": "2013 – 2018", "role": "Founder & Principal", "org": "Bluespin Web Consulting", "note": "Built a web and technology consulting practice serving small businesses and nonprofits across North Carolina." },
+    { "years": "2008 – 2013", "role": "Trade Relations Manager", "org": "R.J. Reynolds Tobacco Company", "note": "Led regional and national initiatives and a $5M budget; Presidential Awards in 2011 and 2013." }
+  ],
+  "education": [
+    { "short": "EdD", "degree": "Ed.D., Educational Leadership, Instructional Technology (expected May 2027)", "school": "University of the Cumberlands", "style": "blue" },
+    { "short": "MBA", "degree": "MBA, Information Technology", "school": "Southern New Hampshire University" },
+    { "short": "MS", "degree": "M.S. & B.S., Information Technology", "school": "University of the Cumberlands" },
+    { "short": "AAS", "degree": "A.A.S., Information Technology", "school": "Guilford Technical Community College", "style": "gold" }
+  ],
+  "otherCerts": ["IT Specialist: Generative AI", "AWS AI Foundations", "Microsoft Azure AI Fundamentals", "Ethics in Artificial Intelligence"],
+  "toolkit": [
+    { "label": "AI & automation", "items": "Generative AI · Prompt engineering · Microsoft Copilot · Power Automate · AI agents" },
+    { "label": "Learning design", "items": "Blackboard · Canvas · H5P · Articulate Rise 360 · Camtasia · UX/UI design" },
+    { "label": "Collaboration", "items": "Microsoft 365 · SharePoint · Teams · Microsoft Forms" }
+  ]
+}

@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import meta from '../data/research-meta.json';
+import { requestLink } from '../lib/format';
+
+interface Props { piece: CollectionEntry<'research'>; all: CollectionEntry<'research'>[]; headingLevel?: 'h1' | 'h2'; hidden?: boolean; }
+const { piece, all, headingLevel = 'h2', hidden = false } = Astro.props;
+const d = piece.data;
+const thread = meta.threads.find((t) => t.id === d.thread)!;
+const related = d.related.map((id) => all.find((p) => p.id === id)).filter(Boolean) as CollectionEntry<'research'>[];
+const H = headingLevel;
+const req = requestLink(`Paper request: ${d.title}`, `Hi Jennifer,\n\nI'd like to read the full version of "${d.title}".\n\nName:\nRole / organization:\nWhy I'm interested:\n`);
+---
+<article class="piece" id={`piece-${piece.id}`} data-piece={piece.id} hidden={hidden}>
+  <div class="pill-list">
+    <span class="tag">{thread.name}</span>
+    <span class="tag tag-plain">{d.kind}</span>
+  </div>
+  <H style="font-size:clamp(28px,3.4vw,38px);line-height:1.15">{d.title}</H>
+  <p class="small muted">{d.course}{d.date ? ` · ${d.date}` : ''}</p>
+  <p class="summary">{d.summary}</p>
+  <div class="stack" style="gap:12px">
+    <p class="eyebrow">Key takeaways</p>
+    <ul class="bullets">{d.takeaways.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="practice">
+    <p class="eyebrow" style="color:var(--blue)">For practice</p>
+    <p>{d.practice}</p>
+  </div>
+  {d.frameworks.length > 0 && (
+    <div class="pill-list" style="align-items:center">
+      <span class="small muted">Frameworks:</span>
+      {d.frameworks.map((f) => <span class="pill">{f}</span>)}
+    </div>
+  )}
+  {related.length > 0 && (
+    <div class="stack" style="gap:10px;border-top:1px solid var(--line);padding-top:20px">
+      <p class="eyebrow" style="color:var(--ink-muted)">Connected work</p>
+      <div class="pill-list">
+        {related.map((r) => <a class="btn btn-secondary" style="min-height:44px;padding:0 14px;font-size:14px" href={`/research/${r.id}/`} data-goto={r.id}>{r.data.title} →</a>)}
+      </div>
+    </div>
+  )}
+  <div class="row">
+    <a class="btn btn-primary" href={req}>Request the full paper</a>
+    <span class="small muted" style="max-width:320px">Full papers are shared on request through Open Hours.</span>
+  </div>
+</article>

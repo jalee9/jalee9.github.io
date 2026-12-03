@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import FilterScript from '../../components/FilterScript.astro';
+import { getCollection } from 'astro:content';
+import { postDate, groupByYear } from '../../lib/format';
+
+const posts = (await getCollection('field-notes', (n) => !n.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const counts = new Map<string, number>();
+posts.forEach((p) => p.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([t]) => t);
+const groups = groupByYear(posts, (p) => p.data.date.getUTCFullYear());
+const excerpt = (body = '') => {
+  const para = body.split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !/^[#>!\-*<|]/.test(p) && p.split(/\s+/).length > 12) ?? '';
+  const clean = para.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '');
+  const w = clean.split(/\s+/);
+  return w.slice(0, 28).join(' ') + (w.length > 28 ? '…' : '');
+};
+---
+<Base title="Field Notes" description="Essays by Jennifer Lee on teaching, AI, connection, and community college life.">
+  <div class="wrap">
+    <header class="page-head" style="flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-end">
+      <div class="stack" style="max-width:640px">
+        <p class="eyebrow">Writing</p>
+        <h1 style="font-style:italic;font-size:clamp(48px,7vw,72px)">Field Notes</h1>
+        <p class="lead">Essays on teaching, AI, connection, and community college life. Some first appeared on LinkedIn, and each one keeps its original date.</p>
+      </div>
+      <p class="muted"><span id="post-count">{posts.length}</span> posts · <a href="/field-notes/rss.xml">RSS</a></p>
+    </header>
+    <div class="chips" role="group" aria-label="Filter by topic" data-filter-group="#posts" data-count="#post-count" style="padding-bottom:24px;border-bottom:1px solid var(--line)">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      {tags.map((t) => <button class="chip" type="button" data-filter={t} aria-pressed="false">{t}</button>)}
+    </div>
+    <div id="posts" style="padding-bottom:72px">
+      {groups.map((g) => (
+        <section class="year-group" data-year-group aria-label={String(g.year)}>
+          <h2 class="year">{g.year}</h2>
+          <div class="items">
+            {g.items.map((p) => (
+              <a class="post-row" href={`/field-notes/${p.id}/`} data-tags={p.data.tags.join('|')}>
+                <span class="when">
+                  <span>{postDate(p.data.date, p.data.datePrecision)}</span>
+                  {p.data.source === 'LinkedIn' && <span class="tag tag-plain">First on LinkedIn</span>}
+                </span>
+                <span class="what">
+                  <span class="title">{p.data.title}</span>
+                  <span class="muted" style="font-size:15px;line-height:1.6">{excerpt(p.body)}</span>
+                  <span class="tags">{p.data.tags.join(' · ')}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+  <FilterScript />
+</Base>

@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getCollection('courses')).map((course) => ({ params: { id: course.id }, props: { course } }));
+}
+const { course } = Astro.props;
+const d = course.data;
+const { Content } = await render(course);
+const filters = [...new Set(d.modules.flatMap((m) => m.tags.map((t) => (t === 'Midterm' || t === 'Final' ? 'Exams' : t))))];
+const tagsFor = (m: { tags: string[] }) => m.tags.map((t) => (t === 'Midterm' || t === 'Final' ? 'Exams' : t)).join('|');
+---
+<Base title={`${d.code}: ${d.title}`} description={d.summary} image={d.cardImage}>
+  <div class="wrap">
+    <p style="padding-top:24px"><a class="link-arrow" href="/teaching/">← All courses</a></p>
+    <header style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;padding:20px 0 40px">
+      <div class="stack" style="flex:999 1 520px;min-width:0">
+        <p class="eyebrow">Course redesign · {d.code}</p>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+      </div>
+      <dl class="facts card" style="flex:1 1 300px;margin:0">
+        <div><dt>Credits</dt><dd>{d.credits}</dd></div>
+        <div><dt>Modules</dt><dd>{d.modules.length}</dd></div>
+        <div><dt>My role</dt><dd>{d.role}</dd></div>
+        <div><dt>Format</dt><dd>{d.format}</dd></div>
+        <div><dt>Launch</dt><dd>{d.launch}</dd></div>
+        <div><dt>College</dt><dd>{d.college}</dd></div>
+      </dl>
+    </header>
+
+    <section style="display:flex;flex-wrap:wrap;gap:32px;padding-bottom:56px">
+      <div class="stack" style="flex:1 1 320px">
+        <h2>The design challenge</h2>
+        {d.challenge.map((p) => <p class="muted">{p}</p>)}
+      </div>
+      <div class="panel" style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <p class="eyebrow">Revised course outcomes</p>
+        <ol class="numbered">{d.outcomes.map((o) => <li>{o}</li>)}</ol>
+      </div>
+    </section>
+
+    <section class="stack" style="gap:20px;padding-bottom:56px">
+      <h2>My redesign workflow</h2>
+      <ol class="grid steps" style="list-style:none;padding:0;margin:0">
+        {d.workflow.map((s, i) => (
+          <li class="step"><span class="num">0{i + 1}</span><span style="font-weight:600;line-height:1.3">{s.title}</span><span class="small muted">{s.text}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    {d.modules.length > 0 && (
+      <section class="panel stack" style="gap:20px;margin-bottom:56px">
+        <div class="section-head" style="margin:0">
+          <div class="stack" style="gap:6px">
+            <p class="eyebrow">Artifact · Curriculum map</p>
+            <h2>Sixteen modules, rooted in foundational concepts</h2>
+          </div>
+          {filters.length > 0 && (
+            <div class="chips" role="group" aria-label="Highlight modules" id="module-filters">
+              <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+              {filters.map((f) => <button class="chip" type="button" data-f={f} aria-pressed="false">{f}</button>)}
+            </div>
+          )}
+        </div>
+        <ol class="grid" style="--min:240px;list-style:none;padding:0;margin:0;gap:10px" id="modules">
+          {d.modules.map((m, i) => (
+            <li class="module" data-mtags={tagsFor(m)}>
+              <span class="m">Module {i + 1}</span>
+              <span class="t">{m.title}</span>
+              {m.tags.length > 0 && <span class="g">{m.tags.join(' · ')}</span>}
+            </li>
+          ))}
+        </ol>
+        {d.modulesNote && <p class="small muted">{d.modulesNote}</p>}
+      </section>
+    )}
+
+    {d.showcase && (
+      <section class="stack" style="gap:20px;padding-bottom:56px">
+        <div class="section-head" style="margin:0">
+          <div class="stack" style="gap:6px;max-width:640px">
+            <p class="eyebrow">Artifact · Open study guide</p>
+            <h2>{d.showcase.title}</h2>
+            <p class="muted">{d.showcase.text}</p>
+          </div>
+          <a class="btn btn-primary" href={d.showcase.url}>{d.showcase.linkLabel} ↗</a>
+        </div>
+        <div class="grid" style="--min:160px;gap:12px">
+          {d.showcase.stats.map((s) => <div class="card" style="padding:18px;gap:4px"><span class="stat" style="font-size:36px">{s.n}</span><span class="small muted">{s.label}</span></div>)}
+        </div>
+        <div class="grid" style="--min:340px">
+          {d.showcase.shots.map((s) => (
+            <figure class="shot"><img src={s.src} alt={s.alt} width="1280" height="820" loading="lazy" /><figcaption><strong>{s.title}.</strong> {s.caption}</figcaption></figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <Content />
+
+    {d.next.length > 0 && (
+      <section class="panel-tint" style="display:flex;flex-wrap:wrap;gap:24px 48px;margin-bottom:24px">
+        <div class="stack" style="flex:1 1 240px;gap:8px">
+          <p class="eyebrow" style="color:var(--blue)">What’s next</p>
+          {d.nextTitle && <p style="font:400 28px/1.2 var(--serif)">{d.nextTitle}</p>}
+        </div>
+        <ul class="bullets" style="flex:999 1 460px">{d.next.map((n) => <li>{n}</li>)}</ul>
+      </section>
+    )}
+    {d.reflection && (
+      <section class="panel stack" style="margin-bottom:24px"><p class="eyebrow">Reflection</p><p>{d.reflection}</p></section>
+    )}
+    <div style="height:48px"></div>
+  </div>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('#module-filters [data-f]');
+  const mods = document.querySelectorAll<HTMLElement>('#modules [data-mtags]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    mods.forEach((m) => {
+      const hit = f !== 'all' && m.dataset.mtags!.split('|').includes(f);
+      m.classList.toggle('is-match', hit);
+      m.classList.toggle('is-dim', f !== 'all' && !hit);
+    });
+  }));
+</script>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchPiece from '../../components/ResearchPiece.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('research');
+  return all.map((piece) => ({ params: { id: piece.id }, props: { piece, all } }));
+}
+const { piece, all } = Astro.props;
+---
+<Base title={piece.data.title} description={piece.data.summary}>
+  <div class="wrap" style="max-width:900px;padding-bottom:72px">
+    <p style="padding:24px 0"><a class="link-arrow" href="/research/">← All research</a></p>
+    <ResearchPiece piece={piece} all={all} headingLevel="h1" />
+  </div>
+</Base>

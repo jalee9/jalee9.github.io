@@ -1,0 +1,26 @@
+{
+ "synthesis": {
+  "question": "How can community colleges use technology — online courses yesterday, AI today — in ways that actually serve students who are balancing jobs, families, and uneven access?",
+  "body": "That question runs through my doctoral work from 2023 to 2026, and three answers keep coming back. Design matters more than the tool: a discussion board or a learning platform helps students only when it is used well. Equity is the real test, because a tool that assumes reliable Wi-Fi, a flexible schedule, or unbiased data can widen the very gaps community colleges exist to close. And leadership decides whether any of it works, since change succeeds or stalls on people, culture, and trust. Eagle Flight Plan is where the three threads meet: a planning tool built around students' real lives, designed with equity safeguards, and introduced through a careful, phased pilot."
+ },
+ "threads": [
+  {
+   "id": "design",
+   "name": "Designing online learning that works",
+   "short": "Online learning design",
+   "blurb": "What makes online and blended courses effective for adult and community college learners, from live vs. self-paced formats to discussion boards and microlearning."
+  },
+  {
+   "id": "ai",
+   "name": "Responsible AI for open-access colleges",
+   "short": "Responsible AI",
+   "blurb": "How community colleges can adopt AI with equity, privacy, transparency, and human oversight built in from the start."
+  },
+  {
+   "id": "lead",
+   "name": "Leading change in higher education",
+   "short": "Leadership & change",
+   "blurb": "Leadership theory, history, and real institutional change, and what they ask of today's community college leaders."
+  }
+ ]
+}

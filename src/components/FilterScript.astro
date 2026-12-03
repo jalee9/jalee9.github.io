@@ -1,0 +1,29 @@
+---
+// Small progressive enhancement: buttons with data-filter show/hide items with data-tags.
+// Without JavaScript every item stays visible.
+---
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
+    const scope = document.querySelector<HTMLElement>(group.dataset.filterGroup!);
+    if (!scope) return;
+    const buttons = group.querySelectorAll<HTMLButtonElement>('button[data-filter]');
+    const count = document.querySelector<HTMLElement>(group.dataset.count ?? '#__none');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter!;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        scope.querySelectorAll<HTMLElement>('[data-tags]').forEach((item) => {
+          const ok = f === 'all' || item.dataset.tags!.split('|').includes(f);
+          item.hidden = !ok;
+          if (ok) shown++;
+        });
+        // hide year groups that end up empty
+        scope.querySelectorAll<HTMLElement>('[data-year-group]').forEach((g) => {
+          g.hidden = !g.querySelector('[data-tags]:not([hidden])');
+        });
+        if (count) count.textContent = String(shown);
+      })
+    );
+  });
+</script>

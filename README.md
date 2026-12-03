@@ -1,67 +1,45 @@
-# jalee9.github.io
-Personal website for Jennifer Lee — teaching, writing, and human-centered work in education, technology, and leadership.
-# Jennifer Lee
+# jennifer lee · personal site
 
-Educator. Writer. Builder of thoughtful digital learning experiences.
+The source for **https://jalee9.github.io**: research, teaching, Field Notes, speaking, and about.
+Built with [Astro](https://astro.build) and published by GitHub Pages. Brand rules live in the
+*Jennifer Lee — Brand Style Guide* (deep blue + warm gold, Fraunces + DM Sans).
 
-I teach web development and information technology at the community college level, where my work focuses on helping students build confidence, develop practical skills, and succeed in real-world environments.
+## Updating the site (no code needed)
 
-My interests sit at the intersection of:
-- Human-centered online learning  
-- AI in education (used intentionally, not automatically)  
-- Instructional design and digital pedagogy  
-- Leadership in teaching and learning  
+**Easiest: the browser editor.** Go to [app.pagescms.org](https://app.pagescms.org), sign in with GitHub, and pick this repository.
+You'll see **Field Notes, Speaking, Research and Courses**. Add or edit an entry, press **Save**, and the site rebuilds by itself in about two minutes.
 
----
+**Or edit in GitHub.** Every page's content is a plain text file:
 
-## 🌐 Website
+| To add… | Add a file to | Copy this one as a template |
+|---|---|---|
+| A Field Notes post | `src/content/field-notes/` named `YYYY-MM-DD-short-title.md` | `2026-04-15-the-door-that-changed-everything.md` |
+| A talk | `src/content/talks/` | `copilot.md` |
+| A research piece | `src/content/research/` | `discussion-boards.md` |
+| A course case study | `src/content/courses/` + images in `public/images/<course>/` | `cts-115.md` |
 
-👉 https://jalee9.github.io
+Things that update **automatically**:
+- **Credly badges** are refreshed from your public Credly profile before every build, and every Monday.
+- **Talks with a future date** appear under "Coming up" and move into the list once the date passes.
+- Lists, year groups, filters, the home page, and the RSS feed rebuild themselves.
 
-A home for my teaching work, writing, and projects.
+Rules we agreed on: posts keep their original dates; full papers and slide decks are shared **by request** (Open Hours), not posted; no student data or LMS screenshots.
 
----
+## For web developers
 
-## ✍️ Writing — *The Quiet Work*
+```bash
+npm install
+npm run dev        # local preview at http://localhost:4321
+npm run build      # static site in dist/
+```
 
-I write about teaching, leadership, and the work of staying human in digital spaces.
+- `src/content.config.ts`: the content types and their fields
+- `src/pages/`: one file per page (`[id].astro` files make the detail pages)
+- `src/styles/global.css`: design tokens and all styles
+- `src/data/`: site info, About page, tools, Credly snapshot
+- `scripts/fetch-credly.mjs`: refreshes `src/data/credly.json`
+- `.github/workflows/deploy.yml`: build and deploy; `.pages.yml`: browser editor setup
 
-Recent themes include:
-- Quiet leadership in everyday practice  
-- Human connection in online learning  
-- Thoughtful use of AI in the classroom  
+Old `/blog/*.html` links redirect to their new Field Notes pages.
 
----
-
-## 🧠 Teaching with AI (Open Repository)
-
-👉 https://github.com/jalee9/Teaching-with-AI
-
-A collection of practical, reusable resources for integrating AI into teaching and learning.
-
-Includes:
-- Prompts for feedback, instruction, and planning  
-- Workflow examples for academic tasks  
-- Assignments and classroom-ready materials  
-- AI-supported tools like *Eagle Flight Plan*  
-
----
-
-## 💡 Current Focus
-
-- Building human-centered online learning experiences  
-- Supporting students through clarity, structure, and care  
-- Exploring practical applications of AI in education  
-- Writing and reflecting through *The Quiet Work*  
-
----
-
-## 🤝 Connect
-
-- GitHub: https://github.com/jalee9 
-- Website: https://jalee9.github.io
-- LinkedIn: https://www.linkedin.com/in/jskinnerlee/
-
----
-
-> “The best digital spaces still leave room for humanity.” - Jennifer Lee
+Site design and code built with help from Claude. Content by Jennifer Lee.
